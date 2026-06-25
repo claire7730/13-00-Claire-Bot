@@ -1,0 +1,54 @@
+name: Afternoon Quest
+
+on:
+  schedule:
+    # 한국시간 월~금 오후 1시 = UTC 오전 4시
+    - cron: '0 4 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  afternoon-quest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send afternoon quest
+        run: |
+          QUESTS=(
+            "☑ 출근하기\n☑ 점심 먹기 🍱\n☐ 오후 업무 화이팅 💻\n☐ 무사히 퇴근하기 🌙"
+
+            "☑ 오전 업무 완료 💪\n☑ 맛있는 점심 😋\n☐ 졸음 참기 🥱\n☐ 칼퇴하기 🚀"
+
+            "☑ 커피 수혈 완료 ☕\n☑ 점심 완료 🍜\n☐ 남은 업무 클리어 📋\n☐ 오늘도 웃으며 퇴근 😊"
+
+            "☑ HP 회복 완료 ❤️\n☑ 배부름 +100 🍚\n☐ 업무 집중력 유지 🎯\n☐ 퇴근까지 버티기 😎"
+
+            "☑ 오전 미션 완료 ✅\n☑ 점심으로 에너지 충전 🔋\n☐ 오후 생산성 +50%\n☐ 집으로 귀환 🏠"
+          )
+
+          TIPS=(
+            "☕ 졸릴 땐 물 한 잔도 도움이 됩니다!"
+            "🚶 잠깐 스트레칭하면 집중력이 올라갑니다."
+            "🌿 오후도 무리하지 말고 천천히 화이팅!"
+            "😆 퇴근까지 얼마 안 남았습니다!"
+            "🍀 오늘도 좋은 일만 가득하시길 바랍니다."
+            "💪 오후도 힘내세요!"
+            "📈 여러분의 생산성을 응원합니다!"
+          )
+
+          RANDOM_QUEST=${QUESTS[$RANDOM % ${#QUESTS[@]}]}
+          RANDOM_TIP=${TIPS[$RANDOM % ${#TIPS[@]}]}
+
+          MESSAGE="━━━━━━━━━━━━━━━━━━
+🎮 Claire Bot
+
+QUEST UPDATE!
+
+${RANDOM_QUEST}
+
+💬 ${RANDOM_TIP}
+
+━━━━━━━━━━━━━━━━━━"
+
+          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"text\":\"$MESSAGE\"}"
