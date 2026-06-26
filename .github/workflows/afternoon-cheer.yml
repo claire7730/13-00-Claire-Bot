@@ -2,7 +2,8 @@ name: Afternoon Quest
 
 on:
   schedule:
-    - cron: '0 4 * * 1-5'
+    # 정각 트래픽을 피해 1시 전에 오도록 한국시간 오후 12시 50분 (UTC 3시 50분) 설정
+    - cron: '50 3 * * 1-5'
   workflow_dispatch:
 
 jobs:
